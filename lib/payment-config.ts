@@ -1,84 +1,50 @@
 /**
- * Payment Methods Configuration
- * All payment details are currently empty and ready for manual setup.
+ * Payment Methods Configuration - Whiskey Europe
+ * Accepted Payment Modes:
+ * 1. Bank Transfer
+ * 2. Wire Transfer
+ * 3. USDT
+ * 4. PayPal
+ *
+ * NOTE: As per policy, no payment details are hardcoded on the site.
+ * Payment details and transfer references are generated and provided upon new orders.
  */
 
-export interface PaymentDetailsConfig {
-  creditCard: {
-    gatewayName: string;
-    instructions: string;
-    paymentNote: string;
-  };
-  bankTransfer: {
-    bankName: string;
-    accountName: string;
-    iban: string;
-    swiftBic: string;
-    referenceNote: string;
-  };
-  crypto: {
-    acceptedCoins: string;
-    network: string;
-    walletAddress: string;
-    instructions: string;
-    paymentNote: string;
-  };
-  paypal: {
-    paypalEmail: string;
-    merchantId: string;
-    instructions: string;
-  };
-  payId: {
-    payIdHandle: string;
-    businessName: string;
-    instructions: string;
-  };
-  wireTransfer: {
-    bankName: string;
-    swiftCode: string;
-    accountNumber: string;
-    routingNumber: string;
-    beneficiaryAddress: string;
-    instructions: string;
-  };
+export interface PaymentMethodConfig {
+  id: 'bank_transfer' | 'wire_transfer' | 'usdt' | 'paypal';
+  name: string;
+  subtitle: string;
+  description: string;
+  badge: string;
 }
 
-export const PAYMENT_CONFIG: PaymentDetailsConfig = {
-  creditCard: {
-    gatewayName: 'Credit / Debit Card (Secure Checkout)',
-    instructions: 'Provide a receipt of your payment after a sucessful transfer.',
-    paymentNote: 'Provide a receipt of your payment after a sucessful transfer.',
+export const ACCEPTED_PAYMENT_MODES: PaymentMethodConfig[] = [
+  {
+    id: 'bank_transfer',
+    name: 'Bank Transfer',
+    subtitle: 'SEPA & Direct Bank Transfer',
+    description: 'Direct bank account transfer details (IBAN, BIC/SWIFT, and unique order reference) are provided upon placing your new order and dispatched to your email.',
+    badge: 'Details Provided Upon Order',
   },
-  bankTransfer: {
-    bankName: '',
-    accountName: '',
-    iban: '',
-    swiftBic: '',
-    referenceNote: '',
+  {
+    id: 'wire_transfer',
+    name: 'Wire Transfer',
+    subtitle: 'International SWIFT Wire',
+    description: 'International SWIFT wire transfer coordinates (Beneficiary bank, SWIFT code, and account routing) are provided upon order submission.',
+    badge: 'Details Provided Upon Order',
   },
-  crypto: {
-    acceptedCoins: 'Bitcoin (BTC)',
-    network: 'Bitcoin Mainnet (SegWit / Native)',
-    walletAddress: 'bc1qz0u5ctpj9v2fnn9mj5dlfsma9f533jjse9sxpa',
-    instructions: 'Send exact BTC amount to the address above. Provide a receipt/transaction hash after transfer.',
-    paymentNote: 'Provide a receipt of your payment after a sucessful transfer.',
+  {
+    id: 'usdt',
+    name: 'USDT',
+    subtitle: 'Tether USDT (TRC20 / ERC20)',
+    description: 'A verified USDT deposit address and network QR code are generated and provided upon placing your new order for discrete, instantaneous settlement.',
+    badge: 'Details Provided Upon Order',
   },
-  paypal: {
-    paypalEmail: '',
-    merchantId: '',
-    instructions: '',
+  {
+    id: 'paypal',
+    name: 'PayPal',
+    subtitle: 'PayPal Transfer & Invoice',
+    description: 'Personalized PayPal payment details and secure transfer invoice instructions are provided upon order submission and sent to your email.',
+    badge: 'Details Provided Upon Order',
   },
-  payId: {
-    payIdHandle: '',
-    businessName: '',
-    instructions: '',
-  },
-  wireTransfer: {
-    bankName: '',
-    swiftCode: '',
-    accountNumber: '',
-    routingNumber: '',
-    beneficiaryAddress: '',
-    instructions: '',
-  },
-};
+];

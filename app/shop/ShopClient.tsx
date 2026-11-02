@@ -4,9 +4,9 @@ import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
-import { WHISKEY_COLLECTION, Whiskey, JAPANESE_BRANDS, JapaneseBrand } from '@/lib/whiskeys';
+import { WHISKEY_COLLECTION, Whiskey, JAPANESE_BRANDS, JapaneseBrand, matchesWhiskeySearch } from '@/lib/whiskeys';
 import { useCart } from '@/lib/cart-context';
-import { Star, Eye, ShoppingBag, SlidersHorizontal, ArrowUpDown, Wine, RotateCcw, CheckCircle2, Sparkles, ShieldCheck, Globe, Award, Sparkle, Flame } from 'lucide-react';
+import { Star, Eye, ShoppingBag, SlidersHorizontal, ArrowUpDown, Wine, RotateCcw, CheckCircle2, Sparkles, ShieldCheck, Globe, Award, Sparkle, Flame, Search, X } from 'lucide-react';
 
 const SHOP_CATEGORIES = [
   'All',
@@ -46,6 +46,7 @@ export default function ShopClient() {
 
   const categoryParam = searchParams.get('category');
   const brandParam = searchParams.get('brand');
+  const queryParam = searchParams.get('q') || searchParams.get('search') || '';
 
   const selectedCategory = useMemo(() => getMatchedCategory(categoryParam), [categoryParam]);
   const selectedBrand = useMemo(() => brandParam || 'All', [brandParam]);
@@ -54,7 +55,12 @@ export default function ShopClient() {
   const [maxPrice, setMaxPrice] = useState<number>(100000);
   const [minAge, setMinAge] = useState<number>(0);
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'rating' | 'age'>('featured');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [searchQuery, setSearchQuery] = useState<string>(queryParam);
+  const [prevQueryParam, setPrevQueryParam] = useState<string>(queryParam);
+  if (queryParam !== prevQueryParam) {
+    setPrevQueryParam(queryParam);
+    setSearchQuery(queryParam);
+  }
   const [addedBottleId, setAddedBottleId] = useState<string | null>(null);
   const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
 
@@ -112,51 +118,55 @@ export default function ShopClient() {
     }).length;
   };
 
+  const isSearchActive = Boolean(searchQuery && searchQuery.trim().length > 0);
+
   const filteredBottles = WHISKEY_COLLECTION.filter((w) => {
-    let matchesCategory = false;
-    if (selectedCategory === 'All') {
-      matchesCategory = true;
-    } else if (selectedCategory === 'Japanese') {
-      matchesCategory = w.category === 'Japanese' || w.country === 'Japan' || w.name.toLowerCase().includes('japanese') || w.type.toLowerCase().includes('japanese');
-      if (matchesCategory && selectedBrand !== 'All') {
-        const brandMatch = (w.brand && w.brand.toLowerCase() === selectedBrand.toLowerCase()) ||
-          w.name.toLowerCase().includes(selectedBrand.toLowerCase()) ||
-          w.distillery.toLowerCase().includes(selectedBrand.toLowerCase());
-        matchesCategory = Boolean(brandMatch);
+    // 1. Search Query check using fuzzy token, alias, and descriptor matching
+    const matchesSearch = isSearchActive ? matchesWhiskeySearch(w, searchQuery) : true;
+    if (!matchesSearch) return false;
+
+    // 2. Category & Brand filter:
+    // When a search query is active, search across the entire cellar allocations catalog
+    // so that every product the user searches for returns immediately without being hidden.
+    let matchesCategory = true;
+    if (!isSearchActive) {
+      if (selectedCategory === 'All') {
+        matchesCategory = true;
+      } else if (selectedCategory === 'Japanese') {
+        matchesCategory = w.category === 'Japanese' || w.country === 'Japan' || w.name.toLowerCase().includes('japanese') || w.type.toLowerCase().includes('japanese');
+        if (matchesCategory && selectedBrand !== 'All') {
+          const brandMatch = (w.brand && w.brand.toLowerCase() === selectedBrand.toLowerCase()) ||
+            w.name.toLowerCase().includes(selectedBrand.toLowerCase()) ||
+            w.distillery.toLowerCase().includes(selectedBrand.toLowerCase());
+          matchesCategory = Boolean(brandMatch);
+        }
+      } else if (selectedCategory === 'Balvenie' || selectedCategory === 'Balvenie Casks') {
+        matchesCategory = w.category === 'Balvenie' || w.distillery.toLowerCase().includes('balvenie') || w.name.toLowerCase().includes('balvenie');
+      } else if (selectedCategory === 'Hennessy') {
+        matchesCategory = w.category === 'Hennessy' || w.distillery.toLowerCase().includes('hennessy') || w.name.toLowerCase().includes('hennessy');
+      } else if (selectedCategory === 'Macallan') {
+        matchesCategory = w.category === 'Macallan' || w.distillery.toLowerCase().includes('macallan') || w.name.toLowerCase().includes('macallan');
+      } else if (selectedCategory === 'Old and Rare') {
+        matchesCategory = w.category === 'Old and Rare';
+      } else if (selectedCategory === 'Port Ellen') {
+        matchesCategory = w.category === 'Port Ellen' || w.distillery.toLowerCase().includes('port ellen') || w.name.toLowerCase().includes('port ellen');
+      } else if (selectedCategory === 'Bourbon') {
+        matchesCategory = w.category === 'Bourbon' || w.type.toLowerCase().includes('bourbon') || w.country === 'United States';
+      } else if (selectedCategory === "Ballantine's" || selectedCategory === "Ballantines") {
+        matchesCategory = w.category === 'Ballantines' || w.category === "Ballantine's" || w.distillery.toLowerCase().includes('ballantine') || w.name.toLowerCase().includes('ballantine');
       }
-    } else if (selectedCategory === 'Balvenie' || selectedCategory === 'Balvenie Casks') {
-      matchesCategory = w.category === 'Balvenie' || w.distillery.toLowerCase().includes('balvenie') || w.name.toLowerCase().includes('balvenie');
-    } else if (selectedCategory === 'Hennessy') {
-      matchesCategory = w.category === 'Hennessy' || w.distillery.toLowerCase().includes('hennessy') || w.name.toLowerCase().includes('hennessy');
-    } else if (selectedCategory === 'Macallan') {
-      matchesCategory = w.category === 'Macallan' || w.distillery.toLowerCase().includes('macallan') || w.name.toLowerCase().includes('macallan');
-    } else if (selectedCategory === 'Old and Rare') {
-      matchesCategory = w.category === 'Old and Rare';
-    } else if (selectedCategory === 'Port Ellen') {
-      matchesCategory = w.category === 'Port Ellen' || w.distillery.toLowerCase().includes('port ellen') || w.name.toLowerCase().includes('port ellen');
-    } else if (selectedCategory === 'Bourbon') {
-      matchesCategory = w.category === 'Bourbon' || w.type.toLowerCase().includes('bourbon') || w.country === 'United States';
-    } else if (selectedCategory === "Ballantine's" || selectedCategory === "Ballantines") {
-      matchesCategory = w.category === 'Ballantines' || w.category === "Ballantine's" || w.distillery.toLowerCase().includes('ballantine') || w.name.toLowerCase().includes('ballantine');
     }
 
     const matchesRegion =
+      isSearchActive ||
       selectedRegion === 'All' ||
-      w.region.toLowerCase().includes(selectedRegion.toLowerCase().split(' ')[0]);
+      w.region.toLowerCase().includes(selectedRegion.toLowerCase().split(' ')[0]) ||
+      (w.country && w.country.toLowerCase().includes(selectedRegion.toLowerCase().split(' ')[0]));
 
     const matchesPrice = maxPrice >= 100000 ? true : w.price <= maxPrice;
-    const matchesAge = w.age >= minAge;
-    const q = searchQuery.toLowerCase().trim();
-    const matchesSearch =
-      !q ||
-      w.name.toLowerCase().includes(q) ||
-      (w.brand && w.brand.toLowerCase().includes(q)) ||
-      w.distillery.toLowerCase().includes(q) ||
-      w.caskType.toLowerCase().includes(q) ||
-      w.tastingNotes.nose.toLowerCase().includes(q) ||
-      w.tastingNotes.palate.toLowerCase().includes(q);
+    const matchesAge = isSearchActive ? true : (w.age >= minAge);
 
-    return matchesCategory && matchesRegion && matchesPrice && matchesAge && matchesSearch;
+    return matchesCategory && matchesRegion && matchesPrice && matchesAge;
   }).sort((a, b) => {
     if (sortBy === 'price-asc') return a.price - b.price;
     if (sortBy === 'price-desc') return b.price - a.price;
@@ -364,33 +374,69 @@ export default function ShopClient() {
         )}
 
         {/* Search & Reset Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-zinc-300">
-          <div className="w-full sm:flex-1 relative">
-            <input
-              type="text"
-              placeholder="Search distillery, age, cask finish, tasting notes (e.g., Hennessy, Balvenie, Sherry, Mizunara)..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-zinc-300 focus:border-amber-500 rounded-xl px-4 py-2.5 text-xs text-black placeholder-[#786b5e] focus:outline-none transition-colors"
-            />
+        <div className="flex flex-col gap-3 pt-4 border-t border-zinc-300">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="w-full sm:flex-1 relative">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500">
+                <Search className="w-4 h-4" />
+              </div>
+              <input
+                type="text"
+                placeholder="Search bottle name, distillery, Japanese, Yamazaki, Karuizawa, Hibiki, Sherry, age..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-white border border-zinc-300 focus:border-amber-500 rounded-xl pl-10 pr-10 py-2.5 text-xs text-black placeholder-[#786b5e] focus:outline-none transition-colors"
+                aria-label="Search all cellar bottles"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-zinc-400 hover:text-black cursor-pointer"
+                  title="Clear Search"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+
+            {(selectedCategory !== 'All' || selectedRegion !== 'All' || maxPrice < 100000 || minAge > 0 || searchQuery || sortBy !== 'featured' || selectedBrand !== 'All') && (
+              <button
+                onClick={() => {
+                  handleCategoryChange('All');
+                  setSelectedRegion('All');
+                  setMaxPrice(100000);
+                  setMinAge(0);
+                  setSearchQuery('');
+                  setSortBy('featured');
+                }}
+                className="px-4 py-2.5 bg-white hover:bg-zinc-100 border border-amber-800/40 text-amber-500 text-xs rounded-xl flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+                title="Reset All Filters"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Reset Filters</span>
+              </button>
+            )}
           </div>
 
-          {(selectedCategory !== 'All' || selectedRegion !== 'All' || maxPrice < 100000 || minAge > 0 || searchQuery || sortBy !== 'featured' || selectedBrand !== 'All') && (
-            <button
-              onClick={() => {
-                handleCategoryChange('All');
-                setSelectedRegion('All');
-                setMaxPrice(100000);
-                setMinAge(0);
-                setSearchQuery('');
-                setSortBy('featured');
-              }}
-              className="px-4 py-2.5 bg-white hover:bg-white border border-amber-800/40 text-amber-400 text-xs rounded-xl flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
-              title="Reset All Filters"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Reset Filters</span>
-            </button>
+          {/* Active Search Pill Banner */}
+          {isSearchActive && (
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#2a1e16] via-[#211711] to-[#17110c] border border-amber-700/60 px-4 py-2.5 rounded-xl text-xs shadow-inner">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+                <span className="text-zinc-200">
+                  Search results for &ldquo;<strong className="text-amber-300 font-semibold">{searchQuery}</strong>&rdquo; &mdash;{' '}
+                  <span className="text-amber-400 font-mono font-bold">{filteredBottles.length}</span> {filteredBottles.length === 1 ? 'allocation' : 'allocations'} found across the entire cellar
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="text-amber-400 hover:text-white underline underline-offset-2 text-xs font-mono cursor-pointer shrink-0"
+              >
+                Clear Search
+              </button>
+            </div>
           )}
         </div>
 

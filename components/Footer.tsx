@@ -89,8 +89,21 @@ export default function Footer() {
             </Link>
 
             <p className="text-xs text-zinc-400 font-medium leading-relaxed max-w-sm">
-              Europe’s premier online boutique dedicated to rare single malts, collectible cask allocations, and artisanal European craft whiskies. Bonded climate-controlled delivery across all 27 EU member states.
+              Europe’s premier online boutique dedicated to rare single malts, collectible cask allocations, and artisanal spirits. Based in Europe, with bonded climate-controlled delivery to all locations worldwide.
             </p>
+
+            <div className="pt-1">
+              <span className="text-[10px] uppercase tracking-wider font-mono font-bold text-zinc-400 block mb-1">
+                Accepted Modes of Payment
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-zinc-300 font-mono">
+                <span className="px-2 py-0.5 bg-zinc-900 border border-zinc-700 rounded">Bank Transfer</span>
+                <span className="px-2 py-0.5 bg-zinc-900 border border-zinc-700 rounded">Wire Transfer</span>
+                <span className="px-2 py-0.5 bg-zinc-900 border border-zinc-700 rounded">USDT</span>
+                <span className="px-2 py-0.5 bg-zinc-900 border border-zinc-700 rounded">PayPal</span>
+              </div>
+              <p className="text-[9px] text-zinc-500 mt-1 italic">Payment details provided upon new orders.</p>
+            </div>
 
             <p className="text-xs text-zinc-500 font-semibold leading-relaxed max-w-sm">
               © 2026 Whiskey Europe (whiskeyeurope.org). All rights reserved. Please drink responsibly.

@@ -392,7 +392,7 @@ export async function sendOrderConfirmationAction(orderData: OrderDetails): Prom
             </tbody>
             <tfoot>
               <tr>
-                <td colspan="3" style="padding: 8px; text-align: right; font-weight: bold; color: #64748b;">Insured EU Courier Delivery:</td>
+                <td colspan="3" style="padding: 8px; text-align: right; font-weight: bold; color: #64748b;">Insured Courier Delivery (Europe to ${orderData.country}):</td>
                 <td style="padding: 8px; text-align: right; color: #059669; font-weight: bold;">INCLUDED</td>
               </tr>
               <tr style="border-top: 2px solid #b45309;">
@@ -421,7 +421,7 @@ export async function sendOrderConfirmationAction(orderData: OrderDetails): Prom
         <div style="font-family: 'Times New Roman', serif; background-color: #0f0d0b; color: #f5f0ea; padding: 40px 24px; border-radius: 8px; max-width: 620px; margin: 0 auto;">
           <div style="text-align: center; border-bottom: 1px solid #29211a; padding-bottom: 20px; margin-bottom: 24px;">
             <h1 style="color: #d97706; margin: 0; font-size: 26px; letter-spacing: 2px;">WHISKEY EUROPE</h1>
-            <p style="color: #a39382; font-size: 13px; text-transform: uppercase; margin: 6px 0 0 0;">Insured Bonded Cellar Dispatch</p>
+            <p style="color: #a39382; font-size: 13px; text-transform: uppercase; margin: 6px 0 0 0;">Primary Location: Europe Cellars • Worldwide Insured Delivery</p>
           </div>
 
           <h2 style="color: #f59e0b; font-size: 20px; margin: 0 0 12px 0;">Order #${orderData.orderId} Confirmed</h2>
@@ -442,7 +442,7 @@ export async function sendOrderConfirmationAction(orderData: OrderDetails): Prom
             </tbody>
             <tfoot>
               <tr>
-                <td style="padding: 12px 8px; font-weight: bold; color: #f5f0ea; text-transform: uppercase;">Insured Express European Shipping</td>
+                <td style="padding: 12px 8px; font-weight: bold; color: #f5f0ea; text-transform: uppercase;">Insured Courier Delivery (Europe Cellars to ${orderData.country})</td>
                 <td style="padding: 12px 8px; text-align: right; color: #34d399; font-weight: bold;">INCLUDED</td>
               </tr>
               <tr style="border-top: 2px solid #d97706;">
@@ -453,14 +453,17 @@ export async function sendOrderConfirmationAction(orderData: OrderDetails): Prom
           </table>
 
           <div style="background-color: #14100d; border: 1px solid #292018; border-radius: 6px; padding: 16px; margin: 24px 0; font-size: 13px; color: #b0a090;">
-            <strong style="color: #f59e0b; display: block; margin-bottom: 6px;">Payment &amp; Fulfillment Next Steps:</strong>
+            <strong style="color: #f59e0b; display: block; margin-bottom: 6px;">Payment Mode Selected: ${orderData.paymentMethod || 'Bank Transfer'}</strong>
             <p style="margin: 0 0 10px 0; color: #fde68a; font-weight: 500; font-size: 13px;">
-              ⚠️ <strong>Payment Note:</strong> Provide a receipt of your payment after a successful transfer to <a href="mailto:${config.adminInbox}" style="color: #f59e0b; text-decoration: underline;">${config.adminInbox}</a>.
+              ⚠️ <strong>Payment Details:</strong> Payment details are provided upon new orders. Your allocation has been reserved in our vaults. Please complete your payment using the provided ${orderData.paymentMethod || 'Bank Transfer'} instructions.
+            </p>
+            <p style="margin: 0 0 10px 0; color: #e8ded4; font-size: 13px;">
+              Please provide a receipt of your payment after a successful transfer by replying directly to this email or writing to <a href="mailto:${config.adminInbox}" style="color: #f59e0b; text-decoration: underline; font-weight: bold;">${config.adminInbox}</a>.
             </p>
             <ul style="margin: 0; padding-left: 18px; line-height: 1.6;">
               <li>Your bottles are placed into thermal shock-resistant packaging with security hologram tags.</li>
               <li>A tracking link will be dispatched to this inbox upon courier dispatch.</li>
-              <li>Delivery within 2–4 business days across European Union member states.</li>
+              <li>Dispatched from European bonded cellars to all locations worldwide.</li>
             </ul>
           </div>
 

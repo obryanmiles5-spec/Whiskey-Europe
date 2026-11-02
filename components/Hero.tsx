@@ -44,7 +44,7 @@ export default function Hero() {
 
         {/* Subheading / Value Proposition */}
         <p className="text-base sm:text-lg text-zinc-100 font-medium max-w-3xl mx-auto leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-          Curated allocations of rare cask strength single malts, aged Japanese whiskies, and prestige Hennessy cognacs. Delivered in insured, climate-controlled packaging across all 27 EU member states.
+          Curated allocations of rare cask strength single malts, aged Japanese whiskies, and prestige Hennessy cognacs. Dispatched from European bonded cellars in insured, climate-controlled packaging to all locations worldwide.
         </p>
 
         {/* Action Buttons */}
@@ -78,7 +78,7 @@ export default function Hero() {
 
           <div className="flex items-center justify-center gap-2 bg-black/55 backdrop-blur-md border border-white/30 py-2.5 px-3 rounded-xl shadow-lg">
             <Truck className="w-4 h-4 text-white shrink-0" />
-            <span className="font-mono text-[11px] font-bold tracking-wide">Insured 27 EU States Transit</span>
+            <span className="font-mono text-[11px] font-bold tracking-wide">Europe Cellars • Worldwide Transit</span>
           </div>
 
           <div className="flex items-center justify-center gap-2 bg-black/55 backdrop-blur-md border border-white/30 py-2.5 px-3 rounded-xl shadow-lg">

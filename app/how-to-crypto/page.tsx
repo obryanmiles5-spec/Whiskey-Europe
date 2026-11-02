@@ -11,33 +11,34 @@ import { CartProvider } from '@/lib/cart-context';
 import HowToCryptoClient from './HowToCryptoClient';
 
 export const metadata: Metadata = {
-  title: 'How to Pay with Crypto | Bitcoin & Digital Currency Guide | Whiskey Europe',
+  title: 'Payment Modes & How to Pay with USDT | Whiskey Europe',
   description:
-    'Step-by-step guide to purchasing rare whiskies with Bitcoin (BTC SegWit), Ethereum, and digital assets. Secure, private, and instant bonded cellar checkout across Europe.',
+    'Guide to purchasing rare whiskies with USDT (TRC20 / ERC20), Bank Transfer, Wire Transfer, and PayPal. Primary location: Europe, selling and shipping to all locations worldwide.',
   keywords: [
-    'buy whiskey with crypto',
-    'buy scotch with bitcoin',
-    'whiskey europe crypto payment',
-    'rare spirits bitcoin checkout',
-    'how to pay crypto whiskey',
-    'btc whiskey store europe',
+    'buy whiskey with usdt',
+    'buy scotch with usdt',
+    'whiskey europe payment methods',
+    'whiskey europe usdt payment',
+    'bank transfer whiskey europe',
+    'wire transfer whiskey europe',
+    'paypal whiskey europe',
   ],
   alternates: {
     canonical: 'https://www.whiskeyeurope.org/how-to-crypto',
   },
   openGraph: {
-    title: 'How to Pay with Crypto | Whiskey Europe',
+    title: 'Payment Modes & How to Pay with USDT | Whiskey Europe',
     description:
-      'Step-by-step guide to purchasing rare whiskies with Bitcoin and digital assets with zero bank delays and bonus Cask Club points.',
+      'Guide to accepted payment modes: Bank Transfer, Wire Transfer, USDT, and PayPal. Primary location Europe, shipping worldwide to all locations.',
     url: 'https://www.whiskeyeurope.org/how-to-crypto',
     siteName: 'Whiskey Europe',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'How to Pay with Crypto | Whiskey Europe',
+    title: 'Payment Modes & How to Pay with USDT | Whiskey Europe',
     description:
-      'Step-by-step guide to purchasing rare whiskies with Bitcoin and digital assets across Europe.',
+      'Accepted payment modes: Bank Transfer, Wire Transfer, USDT, and PayPal at Whiskey Europe. Worldwide insured delivery.',
   },
 };
 
@@ -55,7 +56,7 @@ export default function HowToCryptoPage() {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'How to Crypto',
+        name: 'Payment Guide',
         item: 'https://www.whiskeyeurope.org/how-to-crypto',
       },
     ],
@@ -64,9 +65,9 @@ export default function HowToCryptoPage() {
   const howToSchema = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
-    name: 'How to Pay with Cryptocurrency at Whiskey Europe',
+    name: 'How to Pay with USDT & Accepted Payment Modes at Whiskey Europe',
     description:
-      'A complete guide for purchasing rare spirits and single malt scotch with Bitcoin and cryptocurrency.',
+      'A complete guide for purchasing rare spirits with USDT, Bank Transfer, Wire Transfer, and PayPal at Whiskey Europe.',
     step: [
       {
         '@type': 'HowToStep',
@@ -75,18 +76,18 @@ export default function HowToCryptoPage() {
       },
       {
         '@type': 'HowToStep',
-        name: 'Choose Crypto Payment',
-        text: 'Select Crypto (BTC, ETH, USDT) as your preferred checkout method.',
+        name: 'Choose Payment Mode',
+        text: 'Select Bank Transfer, Wire Transfer, USDT, or PayPal as your preferred mode.',
       },
       {
         '@type': 'HowToStep',
-        name: 'Send Crypto from Your Wallet',
-        text: 'Transfer the exact amount to the verified Whiskey Europe Bitcoin address.',
+        name: 'Receive Payment Details Upon Order',
+        text: 'Payment details and unique order reference are generated upon placing your order.',
       },
       {
         '@type': 'HowToStep',
         name: 'Submit Proof of Payment',
-        text: 'Provide your TX hash or screenshot to contact@whiskeyeurope.org for priority packaging.',
+        text: 'Provide your TXID or payment receipt to contact@whiskeyeurope.org for priority packaging.',
       },
     ],
   };

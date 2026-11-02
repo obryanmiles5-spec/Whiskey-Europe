@@ -82,8 +82,8 @@ export default function AboutPage() {
       icon: Wine,
     },
     {
-      title: 'EU Bonded Climate Control',
-      desc: 'All vintage bottles rest in our temperature and humidity-stabilized bonded vault in Rotterdam before dispatch across 27 EU member states.',
+      title: 'European Bonded Climate Vaults',
+      desc: 'Our primary site location and cellars rest in our temperature and humidity-stabilized European bonded vaults, with insured climate-controlled dispatch to all locations worldwide.',
       icon: MapPin,
     },
     {

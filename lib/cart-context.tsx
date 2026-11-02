@@ -10,10 +10,11 @@ export interface CartItem {
   insuranceAdded?: boolean;
 }
 
-export interface EUCountryShipping {
+export interface CountryShipping {
   code: string;
   name: string;
   flag: string;
+  region: 'Europe (Primary)' | 'Worldwide';
   standardCost: number;
   expressCost: number;
   freeShippingThreshold: number;
@@ -21,18 +22,36 @@ export interface EUCountryShipping {
   estimatedDays: string;
 }
 
-export const EU_COUNTRIES: EUCountryShipping[] = [
-  { code: 'DE', name: 'Germany', flag: '🇩🇪', standardCost: 9.90, expressCost: 19.90, freeShippingThreshold: 150, vatRate: 0.19, estimatedDays: '1-2 Days' },
-  { code: 'FR', name: 'France', flag: '🇫🇷', standardCost: 12.90, expressCost: 22.90, freeShippingThreshold: 150, vatRate: 0.20, estimatedDays: '2-3 Days' },
-  { code: 'NL', name: 'Netherlands', flag: '🇳🇱', standardCost: 9.90, expressCost: 18.90, freeShippingThreshold: 150, vatRate: 0.21, estimatedDays: '1-2 Days' },
-  { code: 'IE', name: 'Ireland', flag: '🇮🇪', standardCost: 14.90, expressCost: 24.90, freeShippingThreshold: 180, vatRate: 0.23, estimatedDays: '2-3 Days' },
-  { code: 'IT', name: 'Italy', flag: '🇮🇹', standardCost: 14.90, expressCost: 24.90, freeShippingThreshold: 180, vatRate: 0.22, estimatedDays: '2-4 Days' },
-  { code: 'ES', name: 'Spain', flag: '🇪🇸', standardCost: 14.90, expressCost: 24.90, freeShippingThreshold: 180, vatRate: 0.21, estimatedDays: '2-4 Days' },
-  { code: 'SE', name: 'Sweden', flag: '🇸🇪', standardCost: 16.90, expressCost: 26.90, freeShippingThreshold: 200, vatRate: 0.25, estimatedDays: '3-4 Days' },
-  { code: 'BE', name: 'Belgium', flag: '🇧🇪', standardCost: 9.90, expressCost: 18.90, freeShippingThreshold: 150, vatRate: 0.21, estimatedDays: '1-2 Days' },
-  { code: 'AT', name: 'Austria', flag: '🇦🇹', standardCost: 10.90, expressCost: 19.90, freeShippingThreshold: 150, vatRate: 0.20, estimatedDays: '2-3 Days' },
-  { code: 'DK', name: 'Denmark', flag: '🇩🇰', standardCost: 14.90, expressCost: 24.90, freeShippingThreshold: 180, vatRate: 0.25, estimatedDays: '2-3 Days' }
+export type EUCountryShipping = CountryShipping;
+
+export const SHIPPING_COUNTRIES: CountryShipping[] = [
+  // Primary European Cellar Hubs & Member States
+  { code: 'DE', name: 'Germany', flag: '🇩🇪', region: 'Europe (Primary)', standardCost: 9.90, expressCost: 19.90, freeShippingThreshold: 150, vatRate: 0.19, estimatedDays: '1-2 Days' },
+  { code: 'FR', name: 'France', flag: '🇫🇷', region: 'Europe (Primary)', standardCost: 12.90, expressCost: 22.90, freeShippingThreshold: 150, vatRate: 0.20, estimatedDays: '2-3 Days' },
+  { code: 'NL', name: 'Netherlands', flag: '🇳🇱', region: 'Europe (Primary)', standardCost: 9.90, expressCost: 18.90, freeShippingThreshold: 150, vatRate: 0.21, estimatedDays: '1-2 Days' },
+  { code: 'IE', name: 'Ireland', flag: '🇮🇪', region: 'Europe (Primary)', standardCost: 14.90, expressCost: 24.90, freeShippingThreshold: 180, vatRate: 0.23, estimatedDays: '2-3 Days' },
+  { code: 'IT', name: 'Italy', flag: '🇮🇹', region: 'Europe (Primary)', standardCost: 14.90, expressCost: 24.90, freeShippingThreshold: 180, vatRate: 0.22, estimatedDays: '2-4 Days' },
+  { code: 'ES', name: 'Spain', flag: '🇪🇸', region: 'Europe (Primary)', standardCost: 14.90, expressCost: 24.90, freeShippingThreshold: 180, vatRate: 0.21, estimatedDays: '2-4 Days' },
+  { code: 'SE', name: 'Sweden', flag: '🇸🇪', region: 'Europe (Primary)', standardCost: 16.90, expressCost: 26.90, freeShippingThreshold: 200, vatRate: 0.25, estimatedDays: '3-4 Days' },
+  { code: 'BE', name: 'Belgium', flag: '🇧🇪', region: 'Europe (Primary)', standardCost: 9.90, expressCost: 18.90, freeShippingThreshold: 150, vatRate: 0.21, estimatedDays: '1-2 Days' },
+  { code: 'AT', name: 'Austria', flag: '🇦🇹', region: 'Europe (Primary)', standardCost: 10.90, expressCost: 19.90, freeShippingThreshold: 150, vatRate: 0.20, estimatedDays: '2-3 Days' },
+  { code: 'DK', name: 'Denmark', flag: '🇩🇰', region: 'Europe (Primary)', standardCost: 14.90, expressCost: 24.90, freeShippingThreshold: 180, vatRate: 0.25, estimatedDays: '2-3 Days' },
+  { code: 'GB', name: 'United Kingdom', flag: '🇬🇧', region: 'Europe (Primary)', standardCost: 15.90, expressCost: 25.90, freeShippingThreshold: 200, vatRate: 0.20, estimatedDays: '2-3 Days' },
+  { code: 'CH', name: 'Switzerland', flag: '🇨🇭', region: 'Europe (Primary)', standardCost: 18.90, expressCost: 29.90, freeShippingThreshold: 250, vatRate: 0.08, estimatedDays: '2-3 Days' },
+  { code: 'NO', name: 'Norway', flag: '🇳🇴', region: 'Europe (Primary)', standardCost: 19.90, expressCost: 32.90, freeShippingThreshold: 250, vatRate: 0.25, estimatedDays: '3-4 Days' },
+
+  // Worldwide Sales & Insured Transit Destinations
+  { code: 'US', name: 'United States', flag: '🇺🇸', region: 'Worldwide', standardCost: 29.90, expressCost: 45.90, freeShippingThreshold: 350, vatRate: 0.00, estimatedDays: '3-5 Days' },
+  { code: 'CA', name: 'Canada', flag: '🇨🇦', region: 'Worldwide', standardCost: 29.90, expressCost: 45.90, freeShippingThreshold: 350, vatRate: 0.00, estimatedDays: '3-5 Days' },
+  { code: 'AU', name: 'Australia', flag: '🇦🇺', region: 'Worldwide', standardCost: 35.90, expressCost: 55.90, freeShippingThreshold: 400, vatRate: 0.00, estimatedDays: '4-6 Days' },
+  { code: 'JP', name: 'Japan', flag: '🇯🇵', region: 'Worldwide', standardCost: 32.90, expressCost: 49.90, freeShippingThreshold: 400, vatRate: 0.00, estimatedDays: '3-5 Days' },
+  { code: 'SG', name: 'Singapore', flag: '🇸🇬', region: 'Worldwide', standardCost: 32.90, expressCost: 49.90, freeShippingThreshold: 400, vatRate: 0.00, estimatedDays: '3-5 Days' },
+  { code: 'AE', name: 'United Arab Emirates', flag: '🇦🇪', region: 'Worldwide', standardCost: 32.90, expressCost: 49.90, freeShippingThreshold: 400, vatRate: 0.00, estimatedDays: '3-5 Days' },
+  { code: 'HK', name: 'Hong Kong', flag: '🇭🇰', region: 'Worldwide', standardCost: 32.90, expressCost: 49.90, freeShippingThreshold: 400, vatRate: 0.00, estimatedDays: '3-5 Days' },
+  { code: 'GLOBAL', name: 'Rest of World (All Locations)', flag: '🌐', region: 'Worldwide', standardCost: 39.90, expressCost: 59.90, freeShippingThreshold: 450, vatRate: 0.00, estimatedDays: '4-7 Days' }
 ];
+
+export const EU_COUNTRIES: CountryShipping[] = SHIPPING_COUNTRIES;
 
 export const MINIMUM_ORDER_AMOUNT = 300;
 

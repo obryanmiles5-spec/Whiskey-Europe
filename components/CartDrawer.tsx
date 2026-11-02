@@ -191,11 +191,11 @@ export default function CartDrawer() {
                   </div>
                 ))}
 
-                {/* EU Destination Country Selector */}
+                {/* Destination Location Selector (Europe Primary + Worldwide) */}
                 <div className="p-3.5 bg-zinc-50 border-2 border-black rounded-xl space-y-2">
                   <label className="text-xs text-black font-black flex items-center justify-between">
                     <span className="flex items-center gap-1 text-black">
-                      <Truck className="w-3.5 h-3.5" /> EU Destination Country
+                      <Truck className="w-3.5 h-3.5" /> Destination Location
                     </span>
                     <span className="text-zinc-600 font-mono font-normal">Est. {selectedCountry.estimatedDays}</span>
                   </label>
@@ -205,13 +205,22 @@ export default function CartDrawer() {
                       const found = EU_COUNTRIES.find(c => c.code === e.target.value);
                       if (found) setSelectedCountry(found);
                     }}
-                    className="w-full bg-white border-2 border-black rounded p-2 text-xs text-black font-semibold focus:outline-none"
+                    className="w-full bg-white border-2 border-black rounded-lg p-2 text-xs text-black font-semibold focus:outline-none cursor-pointer"
                   >
-                    {EU_COUNTRIES.map((c) => (
-                      <option key={c.code} value={c.code}>
-                        {c.flag} {c.name} (VAT {(c.vatRate * 100).toFixed(0)}%)
-                      </option>
-                    ))}
+                    <optgroup label="Europe (Primary Bonded Vaults)">
+                      {EU_COUNTRIES.filter(c => c.region === 'Europe (Primary)').map((c) => (
+                        <option key={c.code} value={c.code}>
+                          {c.flag} {c.name} (VAT {(c.vatRate * 100).toFixed(0)}%)
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="Worldwide Insured Transit (All Locations)">
+                      {EU_COUNTRIES.filter(c => c.region === 'Worldwide').map((c) => (
+                        <option key={c.code} value={c.code}>
+                          {c.flag} {c.name} (Worldwide Dispatch)
+                        </option>
+                      ))}
+                    </optgroup>
                   </select>
 
                   <div className="flex items-center justify-between text-[11px] text-zinc-600 font-medium pt-1">
@@ -320,7 +329,7 @@ export default function CartDrawer() {
               >
                 {isMinimumOrderMet ? (
                   <>
-                    <span>Proceed to Secure EU Checkout</span>
+                    <span>Proceed to Insured Checkout</span>
                     <ArrowRight className="w-4 h-4 text-white" />
                   </>
                 ) : (
@@ -333,16 +342,15 @@ export default function CartDrawer() {
               <div className="space-y-1.5 text-center">
                 <div className="flex items-center justify-center gap-2 text-[10px] text-zinc-600 font-bold">
                   <ShieldCheck className="w-3.5 h-3.5 text-black" />
-                  <span>SSL Encrypted • Pre-cleared EU Excise &amp; Duty</span>
+                  <span>Primary Location: Europe Cellars • Worldwide Insured Dispatch</span>
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-1.5 text-[9px] text-black font-mono font-bold pt-1">
-                  <span className="px-1.5 py-0.5 bg-white border border-black rounded">Credit Card</span>
-                  <span className="px-1.5 py-0.5 bg-white border border-black rounded">Bank Transfer</span>
-                  <span className="px-1.5 py-0.5 bg-white border border-black rounded">Crypto</span>
-                  <span className="px-1.5 py-0.5 bg-white border border-black rounded">PayPal</span>
-                  <span className="px-1.5 py-0.5 bg-white border border-black rounded">Pay ID</span>
-                  <span className="px-1.5 py-0.5 bg-white border border-black rounded">Wire Transfer</span>
+                  <span className="px-2 py-0.5 bg-white border border-black rounded">Bank Transfer</span>
+                  <span className="px-2 py-0.5 bg-white border border-black rounded">Wire Transfer</span>
+                  <span className="px-2 py-0.5 bg-white border border-black rounded">USDT</span>
+                  <span className="px-2 py-0.5 bg-white border border-black rounded">PayPal</span>
                 </div>
+                <p className="text-[10px] text-zinc-500 font-medium pt-0.5">Payment details provided upon new orders</p>
               </div>
 
             </div>

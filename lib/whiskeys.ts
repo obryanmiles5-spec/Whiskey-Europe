@@ -103,6 +103,74 @@ export interface Whiskey {
   awards?: string[];
 }
 
+export function normalizeSearchText(text: string): string {
+  return (text || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/['"’`\-–—/()#.,:;+&]/g, ' ')
+    .replace(/\bwhiskeys\b/g, 'whisky')
+    .replace(/\bwhiskey\b/g, 'whisky')
+    .replace(/\bwhiskies\b/g, 'whisky')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function matchesWhiskeySearch(w: Whiskey, query: string): boolean {
+  if (!query || !query.trim()) return true;
+
+  const normalizedQuery = normalizeSearchText(query);
+  const terms = normalizedQuery.split(' ').filter(Boolean);
+  if (terms.length === 0) return true;
+
+  const aliases = [
+    w.name.toLowerCase().includes('kacho') ? 'shiki kacho fugetsu' : '',
+    w.name.toLowerCase().includes('tokuda') ? 'arita kutani porcelain ceramic decanter yasokichi' : '',
+    w.name.toLowerCase().includes('asama') ? 'spirit of asama ghost distillery' : '',
+    w.name.toLowerCase().includes('geisha') ? 'geisha series silent ghost distillery' : '',
+    w.name.toLowerCase().includes('100th') ? '100th anniversary centenary centennial' : '',
+    w.name.toLowerCase().includes('hospitality') ? 'vip hospitality omotenashi allocation' : '',
+    w.caskType?.toLowerCase().includes('sherry') ? 'sherry butt oloroso pedro ximenez px' : '',
+    w.caskType?.toLowerCase().includes('mizunara') ? 'mizunara japanese oak incense sandalwood' : '',
+  ].filter(Boolean).join(' ');
+
+  const ageStrings = w.age > 0
+    ? `${w.age} ${w.age}yo ${w.age}yr ${w.age}yrs ${w.age}year ${w.age}years ${w.age} year old`
+    : 'rare vintage aged non age statement';
+
+  const haystack = normalizeSearchText([
+    w.name,
+    w.brand || '',
+    w.distillery,
+    w.region,
+    w.country,
+    w.category,
+    w.type,
+    w.badge || '',
+    w.caskType,
+    w.description,
+    w.tastingNotes?.nose || '',
+    w.tastingNotes?.palate || '',
+    w.tastingNotes?.finish || '',
+    ageStrings,
+    aliases,
+    w.id,
+    w.slug,
+  ].join(' '));
+
+  return terms.every((term) => {
+    if (haystack.includes(term)) return true;
+    if (term === 'whiskey' && haystack.includes('whisky')) return true;
+    if (term === 'whisky' && (haystack.includes('whisky') || haystack.includes('scotch') || haystack.includes('bourbon'))) return true;
+    
+    // Handle age terms like "18yo", "18yr", "18-year" -> "18"
+    const ageMatch = term.match(/^(\d+)(yo|yr|yrs|year|years)?$/);
+    if (ageMatch && haystack.includes(ageMatch[1])) return true;
+
+    return false;
+  });
+}
+
 export const WHISKEY_COLLECTION: Whiskey[] = [
   {
     id: 'balvenie-17-sherry-oak',

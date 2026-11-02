@@ -78,10 +78,10 @@ export default function ShippingPage() {
                 <span>EU LOGISTICS & TRANSIT</span>
               </div>
               <h1 className="font-serif text-3xl sm:text-4xl font-bold text-black">
-                Shipping, Transit & Customs Policy
+                Shipping, Transit &amp; Customs Policy
               </h1>
               <p className="text-xs text-zinc-600">
-                Express climate-controlled courier services across all 27 European Union member states
+                Primary Location: Europe Bonded Vaults • Worldwide Insured Dispatch to All Locations
               </p>
             </div>
 
@@ -89,10 +89,10 @@ export default function ShippingPage() {
               <section className="space-y-2">
                 <h2 className="font-serif font-bold text-lg text-black flex items-center gap-2">
                   <Globe className="w-4 h-4 text-amber-500" />
-                  1. Delivery Destinations & Transit Times
+                  1. Delivery Destinations &amp; Transit Times
                 </h2>
                 <p>
-                  We ship directly from our bonded temperature-regulated distribution hub to all 27 EU member states (including Germany, France, Italy, Spain, Netherlands, Belgium, Sweden, Denmark, Austria, Poland, and Ireland). Standard express transit averages 2–4 business days.
+                  Our primary facilities and vaults are based in Europe. We sell and ship to all locations worldwide, including Germany, France, the Netherlands, Italy, Spain, Ireland, Scandinavia, the United Kingdom, Switzerland, North America, Asia-Pacific, and global destinations. Transit averages 1–3 business days in Western Europe and 3–6 business days internationally with continuous courier temperature tracking.
                 </p>
               </section>
 

@@ -6,17 +6,17 @@ import { Truck, ShieldCheck, Tag, ChevronLeft, ChevronRight, Award } from 'lucid
 const ANNOUNCEMENTS = [
   {
     icon: <ShieldCheck className="w-4 h-4 text-white shrink-0" />,
-    text: 'Minimum Order: €300 for Climate-Controlled European Bonded Vault Dispatch',
-    highlight: 'Min Order €300'
+    text: 'Primary Location: Europe Bonded Vaults • Worldwide Insured Delivery to All Locations',
+    highlight: 'Europe to Worldwide'
   },
   {
     icon: <Truck className="w-4 h-4 text-white shrink-0" />,
-    text: 'FREE Express Insured Shipping across all 27 EU states',
-    highlight: 'Code: FREESHIP'
+    text: 'Accepted Modes: Bank Transfer, Wire Transfer, USDT & PayPal (Details Provided Upon Order)',
+    highlight: '4 Payment Modes'
   },
   {
     icon: <Tag className="w-4 h-4 text-white shrink-0" />,
-    text: 'Save 10% on Rare Allocation Bottles this month',
+    text: 'Save 10% on Rare Single Casks & Allocations this month',
     highlight: 'Use Code: EUWHISKEY10'
   },
   {
