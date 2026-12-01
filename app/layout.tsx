@@ -228,6 +228,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.whiskeyeurope.org',
     languages: {
+      'es-ES': 'https://www.whiskeyeurope.org/es',
       'en-GB': 'https://www.whiskeyeurope.org',
       'en-US': 'https://www.whiskeyeurope.org',
       'de-DE': 'https://www.whiskeyeurope.org',

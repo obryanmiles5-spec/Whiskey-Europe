@@ -156,6 +156,28 @@ export default function Footer() {
 
         </div>
 
+        {/* Spain SEO Silo Strip */}
+        <div className="border-t border-zinc-800 pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h4 className="font-serif font-black text-xs text-white uppercase tracking-wider">
+              Whiskey Europe España (ES) · Envío 24–48h Península y Baleares
+            </h4>
+            <p className="text-[11px] text-zinc-500">
+              Tienda en español con IVA incluido, cero aduanas y facturación B2B para hostelería.
+            </p>
+          </div>
+          <nav aria-label="Categorías en Español" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-zinc-300 font-medium">
+            <Link href="/es" className="text-white font-bold hover:text-amber-400 transition-colors">España Hub</Link>
+            <Link href="/es/bourbon" className="hover:text-white transition-colors">Bourbon</Link>
+            <Link href="/es/whisky-japones" className="hover:text-white transition-colors">Whisky Japonés</Link>
+            <Link href="/es/macallan" className="hover:text-white transition-colors">Macallan</Link>
+            <Link href="/es/ballantines" className="hover:text-white transition-colors">Ballantine&apos;s</Link>
+            <Link href="/es/rare-old-whisky" className="hover:text-white transition-colors">Rare &amp; Old</Link>
+            <Link href="/es/hennessy" className="hover:text-white transition-colors">Hennessy</Link>
+            <Link href="/es/blog" className="hover:text-white transition-colors">Guías de Compra</Link>
+          </nav>
+        </div>
+
       </div>
     </footer>
   );

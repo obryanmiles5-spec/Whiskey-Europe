@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { WHISKEY_COLLECTION, BLOG_ARTICLES } from '@/lib/whiskeys';
+import { ES_CATEGORIES } from '@/lib/es-categories';
+import { ES_BUYER_GUIDES } from '@/lib/es-guides';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.whiskeyeurope.org';
@@ -12,6 +14,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: 'daily',
       priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/es`,
+      lastModified,
+      changeFrequency: 'daily',
+      priority: 0.98,
+    },
+    {
+      url: `${baseUrl}/es/blog`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/shop`,
@@ -81,6 +95,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
+  // Spain (google.es) SEO Category Silos
+  const esCategoryRoutes: MetadataRoute.Sitemap = ES_CATEGORIES.map((cat) => ({
+    url: `${baseUrl}${cat.urlPath}`,
+    lastModified,
+    changeFrequency: 'daily',
+    priority: 0.95,
+  }));
+
+  // Spain (google.es) Commercial Buyer Guides
+  const esGuideRoutes: MetadataRoute.Sitemap = ES_BUYER_GUIDES.map((guide) => ({
+    url: `${baseUrl}/es/blog/${guide.slug}`,
+    lastModified: new Date(guide.publishedDate),
+    changeFrequency: 'weekly',
+    priority: 0.9,
+  }));
+
   // Curated Cellar Category Landing URLs
   const categorySlugs = [
     'Japanese',
@@ -125,6 +155,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
+    ...esCategoryRoutes,
+    ...esGuideRoutes,
     ...categoryRoutes,
     ...blogRoutes,
     ...productRoutes,
