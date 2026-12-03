@@ -5,8 +5,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { X, Trash2, ShoppingBag, ShieldCheck, Truck, ArrowRight, Tag, AlertTriangle, Wine } from 'lucide-react';
 import { useCart, EU_COUNTRIES } from '@/lib/cart-context';
+import { useLanguage } from '@/lib/language-context';
 
 export default function CartDrawer() {
+  const { isEs } = useLanguage();
   const {
     cart,
     removeFromCart,
@@ -49,17 +51,16 @@ export default function CartDrawer() {
     if (!couponInput) return;
     const success = applyCoupon(couponInput);
     if (success) {
-      setCouponMsg('Coupon applied successfully!');
+      setCouponMsg(isEs ? '¡Cupón aplicado correctamente!' : 'Coupon applied successfully!');
       setCouponInput('');
     } else {
-      setCouponMsg('Invalid coupon code. Try EUWHISKEY10');
+      setCouponMsg(isEs ? 'Código no válido. Prueba EUWHISKEY10' : 'Invalid coupon code. Try EUWHISKEY10');
     }
     setTimeout(() => setCouponMsg(''), 3000);
   };
 
   const handleProceedCheckout = () => {
     if (!isMinimumOrderMet) {
-      alert(`The minimum order threshold for European Bonded Vault Dispatch is €${minimumOrderAmount}. Please add €${minimumOrderDeficit.toFixed(2)} more to your cart.`);
       return;
     }
     if (!isAgeVerified) {
@@ -84,15 +85,17 @@ export default function CartDrawer() {
           <div className="p-5 border-b-2 border-black flex items-center justify-between bg-zinc-50">
             <div className="flex items-center gap-2">
               <ShoppingBag className="w-5 h-5 text-black" />
-              <h2 className="font-serif font-black text-lg text-black">Your European Cellar Cart</h2>
+              <h2 className="font-serif font-black text-lg text-black">
+                {isEs ? 'Tu Carrito de Bodega' : 'Your European Cellar Cart'}
+              </h2>
               <span className="bg-black text-white text-xs px-2 py-0.5 rounded font-mono font-bold">
-                {cart.length} Bottles
+                {cart.length} {isEs ? 'Botellas' : 'Bottles'}
               </span>
             </div>
             <button
               onClick={() => setIsCartOpen(false)}
               className="p-2 text-black hover:bg-zinc-200 rounded-lg cursor-pointer"
-              aria-label="Close Cart Drawer"
+              aria-label={isEs ? 'Cerrar carrito' : 'Close Cart Drawer'}
             >
               <X className="w-5 h-5" />
             </button>
@@ -105,9 +108,13 @@ export default function CartDrawer() {
                 <div className="w-16 h-16 rounded-full bg-zinc-100 border-2 border-black flex items-center justify-center mx-auto text-black">
                   <ShoppingBag className="w-8 h-8" />
                 </div>
-                <h3 className="font-serif font-black text-lg text-black">Your Cart is Empty</h3>
+                <h3 className="font-serif font-black text-lg text-black">
+                  {isEs ? 'Tu carrito está vacío' : 'Your Cart is Empty'}
+                </h3>
                 <p className="text-xs text-zinc-600 max-w-xs mx-auto font-medium">
-                  Explore our collection of rare single malts, Islay peated drams, and cask strength allocations.
+                  {isEs
+                    ? 'Explora nuestra colección de single malts de colección, whisky japonés, bourbon y ediciones cask strength.'
+                    : 'Explore our collection of rare single malts, Islay peated drams, and cask strength allocations.'}
                 </p>
                 <Link
                   href="/shop"
@@ -115,7 +122,7 @@ export default function CartDrawer() {
                   className="inline-flex items-center gap-2 bg-black hover:bg-zinc-800 text-white font-black text-xs px-5 py-2.5 rounded-full shadow-md transition-all cursor-pointer uppercase tracking-wider border border-black"
                 >
                   <ShoppingBag className="w-4 h-4 text-white" />
-                  <span>Shop Cellar Bottles</span>
+                  <span>{isEs ? 'Explorar Botellas' : 'Shop Cellar Bottles'}</span>
                 </Link>
               </div>
             ) : (
@@ -154,14 +161,14 @@ export default function CartDrawer() {
                           <button
                             onClick={() => removeFromCart(item.whiskey.id)}
                             className="text-zinc-500 hover:text-red-600 p-1 cursor-pointer"
-                            title="Remove"
-                            aria-label={`Remove ${item.whiskey.name}`}
+                            title={isEs ? 'Eliminar' : 'Remove'}
+                            aria-label={`${isEs ? 'Eliminar' : 'Remove'} ${item.whiskey.name}`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
                         <span className="text-[11px] text-zinc-600 font-mono font-bold">
-                          {item.whiskey.region} • {item.whiskey.age} Yrs
+                          {item.whiskey.region} • {item.whiskey.age} {isEs ? 'Años' : 'Yrs'}
                         </span>
                       </div>
 
@@ -195,9 +202,11 @@ export default function CartDrawer() {
                 <div className="p-3.5 bg-zinc-50 border-2 border-black rounded-xl space-y-2">
                   <label className="text-xs text-black font-black flex items-center justify-between">
                     <span className="flex items-center gap-1 text-black">
-                      <Truck className="w-3.5 h-3.5" /> Destination Location
+                      <Truck className="w-3.5 h-3.5" /> {isEs ? 'Destino de Envío' : 'Destination Location'}
                     </span>
-                    <span className="text-zinc-600 font-mono font-normal">Est. {selectedCountry.estimatedDays}</span>
+                    <span className="text-zinc-600 font-mono font-normal">
+                      {isEs ? 'Est.' : 'Est.'} {selectedCountry.estimatedDays}
+                    </span>
                   </label>
                   <select
                     value={selectedCountry.code}
@@ -207,28 +216,36 @@ export default function CartDrawer() {
                     }}
                     className="w-full bg-white border-2 border-black rounded-lg p-2 text-xs text-black font-semibold focus:outline-none cursor-pointer"
                   >
-                    <optgroup label="Europe (Primary Bonded Vaults)">
+                    <optgroup label={isEs ? 'Europa (Bodegas Principales)' : 'Europe (Primary Bonded Vaults)'}>
                       {EU_COUNTRIES.filter(c => c.region === 'Europe (Primary)').map((c) => (
                         <option key={c.code} value={c.code}>
-                          {c.flag} {c.name} (VAT {(c.vatRate * 100).toFixed(0)}%)
+                          {c.flag} {c.name} ({isEs ? 'IVA' : 'VAT'} {(c.vatRate * 100).toFixed(0)}%)
                         </option>
                       ))}
                     </optgroup>
-                    <optgroup label="Worldwide Insured Transit (All Locations)">
+                    <optgroup label={isEs ? 'Envío Asegurado Internacional' : 'Worldwide Insured Transit (All Locations)'}>
                       {EU_COUNTRIES.filter(c => c.region === 'Worldwide').map((c) => (
                         <option key={c.code} value={c.code}>
-                          {c.flag} {c.name} (Worldwide Dispatch)
+                          {c.flag} {c.name} ({isEs ? 'Envío Internacional' : 'Worldwide Dispatch'})
                         </option>
                       ))}
                     </optgroup>
                   </select>
 
                   <div className="flex items-center justify-between text-[11px] text-zinc-600 font-medium pt-1">
-                    <span>Free shipping over €{selectedCountry.freeShippingThreshold}</span>
+                    <span>
+                      {isEs
+                        ? `Envío gratis desde €${selectedCountry.freeShippingThreshold}`
+                        : `Free shipping over €${selectedCountry.freeShippingThreshold}`}
+                    </span>
                     {isFreeShipping ? (
-                      <span className="text-black font-black">QUALIFIED FREE</span>
+                      <span className="text-black font-black">{isEs ? 'ENVÍO GRATIS' : 'QUALIFIED FREE'}</span>
                     ) : (
-                      <span className="text-black font-bold">Add €{(selectedCountry.freeShippingThreshold - subtotal).toFixed(2)} more</span>
+                      <span className="text-black font-bold">
+                        {isEs
+                          ? `Añade €${(selectedCountry.freeShippingThreshold - subtotal).toFixed(2)} más`
+                          : `Add €${(selectedCountry.freeShippingThreshold - subtotal).toFixed(2)} more`}
+                      </span>
                     )}
                   </div>
                 </div>
@@ -238,7 +255,7 @@ export default function CartDrawer() {
                   <div className="relative flex-1">
                     <input
                       type="text"
-                      placeholder="Promo Code (e.g. EUWHISKEY10)"
+                      placeholder={isEs ? 'Código promocional (ej. EUWHISKEY10)' : 'Promo Code (e.g. EUWHISKEY10)'}
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value)}
                       className="w-full bg-white border-2 border-black rounded px-3 py-2 text-xs text-black placeholder-zinc-400 focus:outline-none"
@@ -249,7 +266,7 @@ export default function CartDrawer() {
                     type="submit"
                     className="bg-black hover:bg-zinc-800 text-white px-3 py-2 rounded text-xs font-black uppercase tracking-wider cursor-pointer border border-black"
                   >
-                    Apply
+                    {isEs ? 'Aplicar' : 'Apply'}
                   </button>
                 </form>
                 {couponMsg && (
@@ -272,18 +289,20 @@ export default function CartDrawer() {
 
                 {discountAmount > 0 && (
                   <div className="flex justify-between text-black font-bold">
-                    <span>Discount ({appliedCoupon})</span>
+                    <span>{isEs ? 'Descuento' : 'Discount'} ({appliedCoupon})</span>
                     <span>-€{discountAmount.toFixed(2)}</span>
                   </div>
                 )}
 
                 <div className="flex justify-between">
-                  <span>Insured EU Delivery ({selectedCountry.name})</span>
-                  <span>{isFreeShipping ? 'FREE' : `€${shippingCost.toFixed(2)}`}</span>
+                  <span>
+                    {isEs ? 'Envío Asegurado' : 'Insured EU Delivery'} ({selectedCountry.name})
+                  </span>
+                  <span>{isFreeShipping ? (isEs ? 'GRATIS' : 'FREE') : `€${shippingCost.toFixed(2)}`}</span>
                 </div>
 
                 <div className="flex justify-between text-lg font-serif font-black text-black pt-2 border-t-2 border-black">
-                  <span>Grand Total</span>
+                  <span>{isEs ? 'Total Final' : 'Grand Total'}</span>
                   <span>€{grandTotal.toFixed(2)}</span>
                 </div>
               </div>
@@ -293,10 +312,22 @@ export default function CartDrawer() {
                 <div className="p-3 bg-zinc-100 border-2 border-black rounded-lg text-xs space-y-1">
                   <div className="flex items-center gap-1.5 text-black font-black">
                     <AlertTriangle className="w-4 h-4 shrink-0 text-black" />
-                    <span>Minimum Order Required: €{minimumOrderAmount}</span>
+                    <span>
+                      {isEs
+                        ? `Pedido mínimo requerido: €${minimumOrderAmount}`
+                        : `Minimum Order Required: €${minimumOrderAmount}`}
+                    </span>
                   </div>
                   <p className="text-[11px] text-zinc-700 leading-relaxed font-medium">
-                    European Bonded Vault Dispatch requires a minimum order of €{minimumOrderAmount}. Please add <strong className="text-black font-bold font-mono">€{minimumOrderDeficit.toFixed(2)}</strong> more in fine whiskies to enable checkout.
+                    {isEs ? (
+                      <>
+                        El envío desde nuestra bodega europea requiere un pedido mínimo de €{minimumOrderAmount}. Añade <strong className="text-black font-bold font-mono">€{minimumOrderDeficit.toFixed(2)}</strong> más para finalizar tu compra.
+                      </>
+                    ) : (
+                      <>
+                        European Bonded Vault Dispatch requires a minimum order of €{minimumOrderAmount}. Please add <strong className="text-black font-bold font-mono">€{minimumOrderDeficit.toFixed(2)}</strong> more in fine whiskies to enable checkout.
+                      </>
+                    )}
                   </p>
                 </div>
               )}
@@ -313,7 +344,9 @@ export default function CartDrawer() {
                   className="rounded border-black text-black focus:ring-black accent-black"
                 />
                 <label htmlFor="cart-age-check" className="cursor-pointer select-none text-[11px] font-bold">
-                  I confirm I am at least 18 years of age (EU Age Requirement).
+                  {isEs
+                    ? 'Confirmo que soy mayor de 18 años (Requisito legal UE).'
+                    : 'I confirm I am at least 18 years of age (EU Age Requirement).'}
                 </label>
               </div>
 
@@ -329,12 +362,16 @@ export default function CartDrawer() {
               >
                 {isMinimumOrderMet ? (
                   <>
-                    <span>Proceed to Insured Checkout</span>
+                    <span>{isEs ? 'Finalizar Pedido Asegurado' : 'Proceed to Insured Checkout'}</span>
                     <ArrowRight className="w-4 h-4 text-white" />
                   </>
                 ) : (
                   <>
-                    <span>Add €{minimumOrderDeficit.toFixed(2)} to Reach €{minimumOrderAmount} Min Order</span>
+                    <span>
+                      {isEs
+                        ? `Añade €${minimumOrderDeficit.toFixed(2)} para el mínimo de €${minimumOrderAmount}`
+                        : `Add €${minimumOrderDeficit.toFixed(2)} to Reach €${minimumOrderAmount} Min Order`}
+                    </span>
                   </>
                 )}
               </button>
@@ -342,15 +379,23 @@ export default function CartDrawer() {
               <div className="space-y-1.5 text-center">
                 <div className="flex items-center justify-center gap-2 text-[10px] text-zinc-600 font-bold">
                   <ShieldCheck className="w-3.5 h-3.5 text-black" />
-                  <span>Primary Location: Europe Cellars • Worldwide Insured Dispatch</span>
+                  <span>
+                    {isEs
+                      ? 'Sede Europea • Envío Asegurado a España y Todo el Mundo'
+                      : 'Primary Location: Europe Cellars • Worldwide Insured Dispatch'}
+                  </span>
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-1.5 text-[9px] text-black font-mono font-bold pt-1">
-                  <span className="px-2 py-0.5 bg-white border border-black rounded">Bank Transfer</span>
+                  <span className="px-2 py-0.5 bg-white border border-black rounded">
+                    {isEs ? 'Transferencia Bancaria' : 'Bank Transfer'}
+                  </span>
                   <span className="px-2 py-0.5 bg-white border border-black rounded">Wire Transfer</span>
                   <span className="px-2 py-0.5 bg-white border border-black rounded">USDT</span>
                   <span className="px-2 py-0.5 bg-white border border-black rounded">PayPal</span>
                 </div>
-                <p className="text-[10px] text-zinc-500 font-medium pt-0.5">Payment details provided upon new orders</p>
+                <p className="text-[10px] text-zinc-500 font-medium pt-0.5">
+                  {isEs ? 'Datos de pago facilitados al confirmar el pedido' : 'Payment details provided upon new orders'}
+                </p>
               </div>
 
             </div>

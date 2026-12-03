@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import TawkToChat from '@/components/TawkToChat';
 import SalesNotification from '@/components/SalesNotification';
+import { LanguageProvider } from '@/lib/language-context';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.whiskeyeurope.org'),
@@ -379,9 +380,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body suppressHydrationWarning>
-        {children}
-        <SalesNotification />
-        <TawkToChat />
+        <LanguageProvider>
+          {children}
+          <SalesNotification />
+          <TawkToChat />
+        </LanguageProvider>
       </body>
     </html>
   );

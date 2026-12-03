@@ -3,14 +3,25 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingBag, Eye, Star, Flame, Shield, Award, CheckCircle2, Wine, ArrowRight } from 'lucide-react';
+import { ShoppingBag, Eye, Star, Award, CheckCircle2, Wine, ArrowRight } from 'lucide-react';
 import { WHISKEY_COLLECTION, Whiskey } from '@/lib/whiskeys';
 import { useCart } from '@/lib/cart-context';
+import { useLanguage } from '@/lib/language-context';
 
 type FilterTab = 'All' | 'Balvenie Casks' | 'Rare Allocations' | 'Sherry Cask' | 'Vintage & Single Cask' | 'Tun Series';
 
+const TAB_LABELS_ES: Record<FilterTab, string> = {
+  All: 'Todos',
+  'Balvenie Casks': 'Barricas Balvenie',
+  'Rare Allocations': 'Ediciones Raras',
+  'Sherry Cask': 'Barrica de Jerez',
+  'Vintage & Single Cask': 'Añadas y Single Cask',
+  'Tun Series': 'Serie Tun',
+};
+
 export default function FeaturedProducts() {
   const { addToCart, setQuickViewWhiskey } = useCart();
+  const { isEs } = useLanguage();
   const [activeTab, setActiveTab] = useState<FilterTab>('All');
   const [addedAnimationId, setAddedAnimationId] = useState<string | null>(null);
   const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
@@ -40,13 +51,15 @@ export default function FeaturedProducts() {
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-amber-900/50 text-amber-400 text-xs font-mono uppercase tracking-widest">
             <Award className="w-3.5 h-3.5" />
-            <span>EXCLUSIVELY CURATED FOR EUROPE</span>
+            <span>{isEs ? 'SELECCIÓN EXCLUSIVA PARA EUROPA' : 'EXCLUSIVELY CURATED FOR EUROPE'}</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-black">
-            Featured Single Malts & Rare Bottlings
+            {isEs ? 'Single Malts Destacados y Botellas de Colección' : 'Featured Single Malts & Rare Bottlings'}
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 font-light">
-            Every bottle is stored in temperature-controlled bonded facilities, dispatched in custom insulated timber packaging with full EU transit insurance.
+            {isEs
+              ? 'Cada botella se conserva en bodegas climatizadas y se envía en embalaje protector con seguro integral en toda la Unión Europea.'
+              : 'Every bottle is stored in temperature-controlled bonded facilities, dispatched in custom insulated timber packaging with full EU transit insurance.'}
           </p>
         </div>
 
@@ -63,7 +76,7 @@ export default function FeaturedProducts() {
                     : 'bg-white text-zinc-600 hover:text-amber-400 hover:bg-[#221c17] border border-zinc-300'
                 }`}
               >
-                {tab}
+                {isEs ? TAB_LABELS_ES[tab] : tab}
               </button>
             )
           )}
@@ -72,9 +85,13 @@ export default function FeaturedProducts() {
         {/* Product Cards Grid - Exactly 4 Products */}
         {displayedWhiskeys.length === 0 ? (
           <div className="text-center py-16 bg-white border border-zinc-300 rounded-2xl p-8 space-y-3 max-w-xl mx-auto shadow-xl">
-            <p className="font-serif font-bold text-lg text-black">No Products Found</p>
+            <p className="font-serif font-bold text-lg text-black">
+              {isEs ? 'No se encontraron productos' : 'No Products Found'}
+            </p>
             <p className="text-xs text-zinc-600">
-              All items for this filter are currently reserved. Explore all cellar allocations below.
+              {isEs
+                ? 'Las botellas de este filtro están reservadas actualmente. Explora toda la bodega debajo.'
+                : 'All items for this filter are currently reserved. Explore all cellar allocations below.'}
             </p>
           </div>
         ) : (
@@ -106,7 +123,7 @@ export default function FeaturedProducts() {
                       {whiskey.distillery}
                     </span>
                     <span className="text-[11px] text-zinc-600 font-mono mt-1">
-                      {whiskey.age > 0 ? `${whiskey.age} Year Old` : 'Prestige Release'} • {whiskey.volumeMl}ml
+                      {whiskey.age > 0 ? `${whiskey.age} ${isEs ? 'Años' : 'Year Old'}` : isEs ? 'Edición Prestigio' : 'Prestige Release'} • {whiskey.volumeMl}ml
                     </span>
                   </div>
                 )}
@@ -124,8 +141,8 @@ export default function FeaturedProducts() {
                 <button
                   onClick={() => setQuickViewWhiskey(whiskey)}
                   className="absolute top-3 right-3 bg-white/80 hover:bg-amber-600 text-white hover:text-black p-2 rounded-full shadow-md backdrop-blur-sm transition-all opacity-90 hover:opacity-100 cursor-pointer"
-                  title="Quick View Tasting Notes"
-                  aria-label={`Quick View ${whiskey.name}`}
+                  title={isEs ? 'Vista rápida de notas de cata' : 'Quick View Tasting Notes'}
+                  aria-label={`${isEs ? 'Vista rápida' : 'Quick View'} ${whiskey.name}`}
                 >
                   <Eye className="w-4 h-4" />
                 </button>
@@ -134,7 +151,7 @@ export default function FeaturedProducts() {
                 <div className="absolute bottom-3 left-3 text-[11px] text-amber-400 font-mono flex items-center gap-1.5 bg-white/90 px-2.5 py-1 rounded-lg border border-amber-900/40">
                   <span>{whiskey.region}</span>
                   <span>•</span>
-                  <span>{whiskey.age > 0 ? `${whiskey.age}Y` : 'Rare'}</span>
+                  <span>{whiskey.age > 0 ? `${whiskey.age}${isEs ? 'A' : 'Y'}` : isEs ? 'Raro' : 'Rare'}</span>
                   <span>•</span>
                   <span>{whiskey.abv}%</span>
                 </div>
@@ -163,16 +180,16 @@ export default function FeaturedProducts() {
 
                   {/* Cask Type */}
                   <p className="text-xs text-zinc-300 font-light line-clamp-1 italic">
-                    Cask: {whiskey.caskType}
+                    {isEs ? 'Barrica' : 'Cask'}: {whiskey.caskType}
                   </p>
 
                   {/* Quick Tasting Notes Tags */}
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     <span className="bg-zinc-800/80 text-zinc-300 text-[10px] px-2 py-0.5 rounded border border-zinc-700/60">
-                      Nose: {whiskey.tastingNotes.nose.split(',')[0]}
+                      {isEs ? 'Nariz' : 'Nose'}: {whiskey.tastingNotes.nose.split(',')[0]}
                     </span>
                     <span className="bg-zinc-800/80 text-zinc-300 text-[10px] px-2 py-0.5 rounded border border-zinc-700/60">
-                      Finish: {whiskey.tastingNotes.finish.split(',')[0]}
+                      {isEs ? 'Final' : 'Finish'}: {whiskey.tastingNotes.finish.split(',')[0]}
                     </span>
                   </div>
                 </div>
@@ -190,7 +207,9 @@ export default function FeaturedProducts() {
                         </span>
                       )}
                     </div>
-                    <span className="text-[10px] text-zinc-400">Incl. EU VAT &amp; Duties</span>
+                    <span className="text-[10px] text-zinc-400">
+                      {isEs ? 'IVA e impuestos UE incl.' : 'Incl. EU VAT & Duties'}
+                    </span>
                   </div>
 
                   <button
@@ -204,12 +223,12 @@ export default function FeaturedProducts() {
                     {addedAnimationId === whiskey.id ? (
                       <>
                         <CheckCircle2 className="w-4 h-4" />
-                        <span>Added!</span>
+                        <span>{isEs ? '¡Añadido!' : 'Added!'}</span>
                       </>
                     ) : (
                       <>
                         <ShoppingBag className="w-4 h-4" />
-                        <span>Add to Cart</span>
+                        <span>{isEs ? 'Añadir' : 'Add to Cart'}</span>
                       </>
                     )}
                   </button>
@@ -228,7 +247,7 @@ export default function FeaturedProducts() {
           className="inline-flex items-center gap-3 bg-gradient-to-r from-amber-600 via-amber-500 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-black font-extrabold text-sm sm:text-base px-8 py-3.5 rounded-full shadow-xl hover:shadow-amber-900/30 transition-all transform hover:-translate-y-0.5"
         >
           <ShoppingBag className="w-5 h-5 text-black" />
-          <span>Shop Full Cellar Collection</span>
+          <span>{isEs ? 'Ver Toda la Colección de Bodega' : 'Shop Full Cellar Collection'}</span>
           <ArrowRight className="w-5 h-5 text-black" />
         </Link>
       </div>

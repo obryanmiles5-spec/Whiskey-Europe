@@ -2,8 +2,9 @@
 
 import React, { useState, useEffect } from 'react';
 import { Truck, ShieldCheck, Tag, ChevronLeft, ChevronRight, Award } from 'lucide-react';
+import { useLanguage } from '@/lib/language-context';
 
-const ANNOUNCEMENTS = [
+const ANNOUNCEMENTS_EN = [
   {
     icon: <ShieldCheck className="w-4 h-4 text-white shrink-0" />,
     text: 'Primary Location: Europe Bonded Vaults • Worldwide Insured Delivery to All Locations',
@@ -26,32 +27,57 @@ const ANNOUNCEMENTS = [
   }
 ];
 
+const ANNOUNCEMENTS_ES = [
+  {
+    icon: <ShieldCheck className="w-4 h-4 text-white shrink-0" />,
+    text: 'Bodega Europea • Envío Asegurado 24–48h a España (Península y Baleares) y Todo el Mundo',
+    highlight: 'Europa y España'
+  },
+  {
+    icon: <Truck className="w-4 h-4 text-white shrink-0" />,
+    text: 'Formas de Pago: Transferencia Bancaria, Wire Transfer, USDT y PayPal (Datos al Confirmar Pedido)',
+    highlight: '4 Métodos de Pago'
+  },
+  {
+    icon: <Tag className="w-4 h-4 text-white shrink-0" />,
+    text: 'Ahorra un 10 % en Ediciones Limitadas y Single Casks este mes',
+    highlight: 'Código: EUWHISKEY10'
+  },
+  {
+    icon: <Award className="w-4 h-4 text-white shrink-0" />,
+    text: 'Club Cask: Acumula 10 puntos por cada 1 € en whiskies de colección',
+    highlight: 'Únete Gratis'
+  }
+];
+
 export default function AnnouncementBar() {
+  const { isEs } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
+  const announcements = isEs ? ANNOUNCEMENTS_ES : ANNOUNCEMENTS_EN;
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % ANNOUNCEMENTS.length);
+      setCurrentIndex((prev) => (prev + 1) % ANNOUNCEMENTS_EN.length);
     }, 4500);
     return () => clearInterval(timer);
   }, []);
 
   const handlePrev = () => {
-    setCurrentIndex((prev) => (prev - 1 + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length);
+    setCurrentIndex((prev) => (prev - 1 + announcements.length) % announcements.length);
   };
 
   const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % ANNOUNCEMENTS.length);
+    setCurrentIndex((prev) => (prev + 1) % announcements.length);
   };
 
-  const current = ANNOUNCEMENTS[currentIndex];
+  const current = announcements[currentIndex];
 
   return (
     <div className="bg-black text-white border-b border-zinc-800 text-xs py-2 px-4 relative z-40 select-none">
       <div className="w-full px-2 sm:px-4 lg:px-8 xl:px-10 flex items-center justify-between">
         <button 
           onClick={handlePrev}
-          aria-label="Previous announcement"
+          aria-label={isEs ? 'Anuncio anterior' : 'Previous announcement'}
           className="text-zinc-400 hover:text-white transition-colors p-1"
         >
           <ChevronLeft className="w-3.5 h-3.5" />
@@ -67,7 +93,7 @@ export default function AnnouncementBar() {
 
         <button 
           onClick={handleNext}
-          aria-label="Next announcement"
+          aria-label={isEs ? 'Siguiente anuncio' : 'Next announcement'}
           className="text-zinc-400 hover:text-white transition-colors p-1"
         >
           <ChevronRight className="w-3.5 h-3.5" />

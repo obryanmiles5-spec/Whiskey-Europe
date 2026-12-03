@@ -4,9 +4,10 @@ import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
-import { WHISKEY_COLLECTION, Whiskey, JAPANESE_BRANDS, JapaneseBrand, matchesWhiskeySearch } from '@/lib/whiskeys';
+import { WHISKEY_COLLECTION, Whiskey, JAPANESE_BRANDS, matchesWhiskeySearch } from '@/lib/whiskeys';
 import { useCart } from '@/lib/cart-context';
-import { Star, Eye, ShoppingBag, SlidersHorizontal, ArrowUpDown, Wine, RotateCcw, CheckCircle2, Sparkles, ShieldCheck, Globe, Award, Sparkle, Flame, Search, X } from 'lucide-react';
+import { useLanguage } from '@/lib/language-context';
+import { Star, Eye, ShoppingBag, SlidersHorizontal, ArrowUpDown, Wine, RotateCcw, CheckCircle2, Sparkles, ShieldCheck, Globe, Search, X } from 'lucide-react';
 
 const SHOP_CATEGORIES = [
   'All',
@@ -39,6 +40,7 @@ function getMatchedCategory(param: string | null): string {
 
 export default function ShopClient() {
   const { addToCart, setQuickViewWhiskey } = useCart();
+  const { isEs } = useLanguage();
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -188,22 +190,22 @@ export default function ShopClient() {
 
   const getCategoryHeaderTitle = () => {
     if (selectedCategory === 'Japanese') {
-      if (selectedBrand === 'Chichibu') return "Chichibu Ichiro's Malt Japanese Whiskies";
-      if (selectedBrand === 'Hakushu') return 'Hakushu Mountain Forest Single Malts';
-      if (selectedBrand === 'Hibiki') return 'Hibiki Blended Decanters & Mizunara Casks';
-      if (selectedBrand === 'Karuizawa') return 'Karuizawa Lost Ghost Distillery Single Casks';
-      if (selectedBrand === 'Yamazaki') return 'Yamazaki Pioneer Japanese Single Malts';
-      return 'Japanese Rare Mizunara & Master Distilleries';
+      if (selectedBrand === 'Chichibu') return isEs ? "Whisky Japonés Chichibu Ichiro's Malt" : "Chichibu Ichiro's Malt Japanese Whiskies";
+      if (selectedBrand === 'Hakushu') return isEs ? 'Single Malts Japoneses Hakushu' : 'Hakushu Mountain Forest Single Malts';
+      if (selectedBrand === 'Hibiki') return isEs ? 'Hibiki Blended y Barricas Mizunara' : 'Hibiki Blended Decanters & Mizunara Casks';
+      if (selectedBrand === 'Karuizawa') return isEs ? 'Karuizawa Single Casks de Colección' : 'Karuizawa Lost Ghost Distillery Single Casks';
+      if (selectedBrand === 'Yamazaki') return isEs ? 'Yamazaki Single Malts Japoneses' : 'Yamazaki Pioneer Japanese Single Malts';
+      return isEs ? 'Whisky Japonés Raro y Destilerías Maestras' : 'Japanese Rare Mizunara & Master Distilleries';
     }
-    if (selectedCategory === 'All') return 'Full Cellar Collection';
-    if (selectedCategory === 'Hennessy') return 'Hennessy Cognac Allocations';
-    if (selectedCategory === 'Balvenie') return 'The Balvenie Cask Collection';
-    if (selectedCategory === 'Macallan') return 'The Macallan Sherry Oak & Rare Casks';
-    if (selectedCategory === 'Old and Rare') return 'Old & Rare Vintage Allocations';
-    if (selectedCategory === 'Port Ellen') return 'Port Ellen Ghost Distillery Single Casks';
-    if (selectedCategory === 'Bourbon') return 'Small-Batch Bourbon & Rye Allocations';
-    if (selectedCategory === "Ballantine's") return "Ballantine's Heritage Aged Releases";
-    return `${selectedCategory} Collection`;
+    if (selectedCategory === 'All') return isEs ? 'Colección Completa de Bodega' : 'Full Cellar Collection';
+    if (selectedCategory === 'Hennessy') return isEs ? 'Selección de Coñac Hennessy' : 'Hennessy Cognac Allocations';
+    if (selectedCategory === 'Balvenie') return isEs ? 'Colección de Barricas The Balvenie' : 'The Balvenie Cask Collection';
+    if (selectedCategory === 'Macallan') return isEs ? 'The Macallan Sherry Oak y Rare Casks' : 'The Macallan Sherry Oak & Rare Casks';
+    if (selectedCategory === 'Old and Rare') return isEs ? 'Ediciones Antiguas y de Colección (Old & Rare)' : 'Old & Rare Vintage Allocations';
+    if (selectedCategory === 'Port Ellen') return isEs ? 'Port Ellen Single Casks de Destilería Fantasma' : 'Port Ellen Ghost Distillery Single Casks';
+    if (selectedCategory === 'Bourbon') return isEs ? 'Bourbon y Rye de Pequeños Lotes' : 'Small-Batch Bourbon & Rye Allocations';
+    if (selectedCategory === "Ballantine's") return isEs ? "Ediciones Añejas Ballantine's Heritage" : "Ballantine's Heritage Aged Releases";
+    return isEs ? `Colección ${selectedCategory}` : `${selectedCategory} Collection`;
   };
 
   return (
@@ -214,27 +216,29 @@ export default function ShopClient() {
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#2a1f17] to-[#1c1510] border border-amber-800/50 shadow-inner">
           <Sparkles className="w-3.5 h-3.5 text-amber-400" />
           <span className="text-amber-400 font-mono text-xs uppercase tracking-widest font-semibold">
-            BONDED CELLAR ALLOCATIONS
+            {isEs ? 'ASIGNACIONES DE BODEGA EUROPEA' : 'BONDED CELLAR ALLOCATIONS'}
           </span>
         </div>
         <h1 className="font-serif font-bold text-3xl sm:text-5xl text-black tracking-tight">
           {getCategoryHeaderTitle()}
         </h1>
         <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed font-light">
-          Sommelier-verified bottles, single cask allocations, and collectible rare releases. Fully insured, temperature-controlled transit across all 27 EU member states.
+          {isEs
+            ? 'Botellas verificadas por sumilleres, single casks y ediciones de colección. Envío asegurado y climatizado a España y toda la Unión Europea.'
+            : 'Sommelier-verified bottles, single cask allocations, and collectible rare releases. Fully insured, temperature-controlled transit across all 27 EU member states.'}
         </p>
 
         {/* Selected Category Pill Notice */}
         {selectedCategory !== 'All' && (
           <div className="flex items-center justify-center gap-2 pt-2">
             <span className="text-xs text-amber-300/90 bg-amber-950/60 border border-amber-700/50 px-3 py-1 rounded-full font-mono">
-              Filtered: <strong className="text-amber-300">{selectedCategory}</strong> ({filteredBottles.length} bottles)
+              {isEs ? 'Filtrado:' : 'Filtered:'} <strong className="text-amber-300">{selectedCategory}</strong> ({filteredBottles.length} {isEs ? 'botellas' : 'bottles'})
             </span>
             <button
               onClick={() => handleCategoryChange('All')}
               className="text-xs text-zinc-600 hover:text-amber-400 underline underline-offset-4 transition-colors cursor-pointer"
             >
-              View All Categories
+              {isEs ? 'Ver Todas las Categorías' : 'View All Categories'}
             </button>
           </div>
         )}
@@ -245,9 +249,9 @@ export default function ShopClient() {
         
         {/* Category Switcher Pills */}
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-zinc-600 font-mono px-1">
-            <span>SELECT CATEGORY</span>
-            <span>{categories.length - 1} Special Collections</span>
+          <div className="flex items-center justify-between text-xs text-zinc-400 font-mono px-1">
+            <span>{isEs ? 'SELECCIONAR CATEGORÍA' : 'SELECT CATEGORY'}</span>
+            <span>{categories.length - 1} {isEs ? 'Colecciones Especiales' : 'Special Collections'}</span>
           </div>
           <div className="flex items-center gap-2 overflow-x-auto w-full no-scrollbar pb-1">
             {categories.map((cat) => {
@@ -382,18 +386,22 @@ export default function ShopClient() {
               </div>
               <input
                 type="text"
-                placeholder="Search bottle name, distillery, Japanese, Yamazaki, Karuizawa, Hibiki, Sherry, age..."
+                placeholder={
+                  isEs
+                    ? 'Buscar botella, destilería, japonés, Yamazaki, Karuizawa, Hibiki, Macallan...'
+                    : 'Search bottle name, distillery, Japanese, Yamazaki, Karuizawa, Hibiki, Sherry, age...'
+                }
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full bg-white border border-zinc-300 focus:border-amber-500 rounded-xl pl-10 pr-10 py-2.5 text-xs text-black placeholder-[#786b5e] focus:outline-none transition-colors"
-                aria-label="Search all cellar bottles"
+                aria-label={isEs ? 'Buscar en todas las botellas de la bodega' : 'Search all cellar bottles'}
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-zinc-400 hover:text-black cursor-pointer"
-                  title="Clear Search"
+                  title={isEs ? 'Limpiar búsqueda' : 'Clear Search'}
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -411,10 +419,10 @@ export default function ShopClient() {
                   setSortBy('featured');
                 }}
                 className="px-4 py-2.5 bg-white hover:bg-zinc-100 border border-amber-800/40 text-amber-500 text-xs rounded-xl flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
-                title="Reset All Filters"
+                title={isEs ? 'Restablecer filtros' : 'Reset All Filters'}
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>Reset Filters</span>
+                <span>{isEs ? 'Restablecer Filtros' : 'Reset Filters'}</span>
               </button>
             )}
           </div>
@@ -445,14 +453,18 @@ export default function ShopClient() {
           
           {/* Region Select */}
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-semibold text-black uppercase tracking-wider font-mono">Origin Region</label>
+            <label className="block text-[11px] font-semibold text-zinc-300 uppercase tracking-wider font-mono">
+              {isEs ? 'Región de Origen' : 'Origin Region'}
+            </label>
             <select
               value={selectedRegion}
               onChange={(e) => setSelectedRegion(e.target.value)}
               className="w-full bg-white border border-zinc-300 rounded-xl p-2.5 text-black focus:outline-none focus:border-amber-500"
             >
               {regions.map((r) => (
-                <option key={r} value={r}>{r === 'All' ? 'All European & World Terroirs' : r}</option>
+                <option key={r} value={r}>
+                  {r === 'All' ? (isEs ? 'Todas las Regiones de Europa y el Mundo' : 'All European & World Terroirs') : r}
+                </option>
               ))}
             </select>
           </div>
@@ -460,8 +472,12 @@ export default function ShopClient() {
           {/* Min Age Slider */}
           <div className="space-y-1.5">
             <div className="flex justify-between text-[11px]">
-              <span className="font-semibold text-black uppercase tracking-wider font-mono">Minimum Aging</span>
-              <span className="text-amber-400 font-mono font-bold">{minAge > 0 ? `${minAge}+ Years` : 'Any Statement'}</span>
+              <span className="font-semibold text-zinc-300 uppercase tracking-wider font-mono">
+                {isEs ? 'Maduración Mínima' : 'Minimum Aging'}
+              </span>
+              <span className="text-amber-400 font-mono font-bold">
+                {minAge > 0 ? `${minAge}+ ${isEs ? 'Años' : 'Years'}` : isEs ? 'Cualquier Edad' : 'Any Statement'}
+              </span>
             </div>
             <input
               type="range"
@@ -477,9 +493,13 @@ export default function ShopClient() {
           {/* Max Price Slider */}
           <div className="space-y-1.5">
             <div className="flex justify-between text-[11px]">
-              <span className="font-semibold text-black uppercase tracking-wider font-mono">Max Allocation (€)</span>
+              <span className="font-semibold text-zinc-300 uppercase tracking-wider font-mono">
+                {isEs ? 'Precio Máximo (€)' : 'Max Allocation (€)'}
+              </span>
               <span className="text-amber-400 font-mono font-bold">
-                {maxPrice >= 100000 ? '€100,000+ (Uncapped)' : `€${maxPrice.toLocaleString()}`}
+                {maxPrice >= 100000
+                  ? isEs ? '€100.000+ (Sin límite)' : '€100,000+ (Uncapped)'
+                  : `€${maxPrice.toLocaleString()}`}
               </span>
             </div>
             <input
@@ -495,19 +515,19 @@ export default function ShopClient() {
 
           {/* Sort By */}
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-semibold text-black flex items-center gap-1 uppercase tracking-wider font-mono">
-              <ArrowUpDown className="w-3 h-3 text-amber-500" /> Sort Bottles
+            <label className="block text-[11px] font-semibold text-zinc-300 flex items-center gap-1 uppercase tracking-wider font-mono">
+              <ArrowUpDown className="w-3 h-3 text-amber-500" /> {isEs ? 'Ordenar Botellas' : 'Sort Bottles'}
             </label>
             <select
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as any)}
+              onChange={(e) => setSortBy(e.target.value as 'featured' | 'price-asc' | 'price-desc' | 'rating' | 'age')}
               className="w-full bg-white border border-zinc-300 rounded-xl p-2.5 text-black focus:outline-none focus:border-amber-500"
             >
-              <option value="featured">Featured Sommelier Picks</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-              <option value="rating">Sommelier Rating</option>
-              <option value="age">Age Statement</option>
+              <option value="featured">{isEs ? 'Selección del Sumiller' : 'Featured Sommelier Picks'}</option>
+              <option value="price-asc">{isEs ? 'Precio: Menor a Mayor' : 'Price: Low to High'}</option>
+              <option value="price-desc">{isEs ? 'Precio: Mayor a Menor' : 'Price: High to Low'}</option>
+              <option value="rating">{isEs ? 'Valoración de Sumiller' : 'Sommelier Rating'}</option>
+              <option value="age">{isEs ? 'Edad / Maduración' : 'Age Statement'}</option>
             </select>
           </div>
 
@@ -517,10 +537,16 @@ export default function ShopClient() {
 
       {/* Results Summary Bar */}
       <div className="flex items-center justify-between text-xs text-zinc-600 px-2 font-mono">
-        <span>Showing {filteredBottles.length} of {WHISKEY_COLLECTION.length} Cellar Allocations</span>
+        <span>
+          {isEs
+            ? `Mostrando ${filteredBottles.length} de ${WHISKEY_COLLECTION.length} botellas en bodega`
+            : `Showing ${filteredBottles.length} of ${WHISKEY_COLLECTION.length} Cellar Allocations`}
+        </span>
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-amber-500" />
-          <span className="text-zinc-600 hidden sm:inline">100% Bonded Authenticity Guaranteed</span>
+          <span className="text-zinc-600 hidden sm:inline">
+            {isEs ? '100 % Autenticidad Garantizada' : '100% Bonded Authenticity Guaranteed'}
+          </span>
         </div>
       </div>
 
@@ -528,9 +554,13 @@ export default function ShopClient() {
       {filteredBottles.length === 0 ? (
         <div className="text-center py-20 bg-white border border-zinc-300 rounded-2xl space-y-4 shadow-xl">
           <SlidersHorizontal className="w-12 h-12 text-amber-600/60 mx-auto" />
-          <h3 className="font-serif font-bold text-xl text-black">No bottles match your specific criteria</h3>
+          <h3 className="font-serif font-bold text-xl text-black">
+            {isEs ? 'Ninguna botella coincide con tu búsqueda' : 'No bottles match your specific criteria'}
+          </h3>
           <p className="text-xs text-zinc-600 max-w-md mx-auto leading-relaxed">
-            Try adjusting your search terms, price threshold, or region filters to explore other rare allocations.
+            {isEs
+              ? 'Prueba ajustando los términos de búsqueda, el rango de precio o los filtros de región.'
+              : 'Try adjusting your search terms, price threshold, or region filters to explore other rare allocations.'}
           </p>
           <button
             onClick={() => {
@@ -543,7 +573,7 @@ export default function ShopClient() {
             }}
             className="mt-4 px-6 py-2.5 bg-amber-600 hover:bg-amber-500 text-black font-bold text-xs rounded-xl shadow-lg transition-colors cursor-pointer"
           >
-            Show All Allocations
+            {isEs ? 'Mostrar Toda la Colección' : 'Show All Allocations'}
           </button>
         </div>
       ) : (
@@ -596,7 +626,7 @@ export default function ShopClient() {
                     className="absolute inset-x-4 bottom-4 bg-white/90 hover:bg-amber-600 hover:text-black text-black font-bold text-xs py-2.5 rounded-xl border border-zinc-300 flex items-center justify-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm shadow-xl cursor-pointer"
                   >
                     <Eye className="w-4 h-4" />
-                    <span>Quick View Tasting Notes</span>
+                    <span>{isEs ? 'Vista Rápida y Notas de Cata' : 'Quick View Tasting Notes'}</span>
                   </button>
                 </div>
 
@@ -618,7 +648,9 @@ export default function ShopClient() {
                     <div className="flex items-center gap-1.5 text-xs text-amber-400 mt-1">
                       <Star className="w-3.5 h-3.5 fill-amber-400" />
                       <span className="font-bold">{whiskey.rating}</span>
-                      <span className="text-[10px] text-zinc-400">({whiskey.reviewsCount} Verified Reviews)</span>
+                      <span className="text-[10px] text-zinc-400">
+                        ({whiskey.reviewsCount} {isEs ? 'Reseñas Verificadas' : 'Verified Reviews'})
+                      </span>
                     </div>
 
                     {/* Key Specs */}
@@ -656,12 +688,12 @@ export default function ShopClient() {
                       {isAdded ? (
                         <>
                           <CheckCircle2 className="w-4 h-4" />
-                          <span>Added to Cellar Cart</span>
+                          <span>{isEs ? 'Añadido al Carrito' : 'Added to Cellar Cart'}</span>
                         </>
                       ) : (
                         <>
                           <ShoppingBag className="w-4 h-4" />
-                          <span>Add to Cart</span>
+                          <span>{isEs ? 'Añadir al Carrito' : 'Add to Cart'}</span>
                         </>
                       )}
                     </button>
